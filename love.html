@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(#ff9a9e,#fad0c4);
+    font-family:'Comic Sans MS', cursive;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+.page{
+    display:none;
+    height:100vh;
+    padding:20px;
+}
+.active{display:block;}
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    margin:10px;
+}
+img{
+    max-width:90%;
+    border-radius:20px;
+}
+.heart{
+    position:fixed;
+    animation:float 4s linear infinite;
+}
+@keyframes float{
+    0%{bottom:0;opacity:1;}
+    100%{bottom:100%;opacity:0;}
+}
+video{
+    width:90%;
+    border-radius:20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h2>Are you angry with me..? 🥲</h2>
+<button onclick="p2()">No 🤯</button>
+<button onclick="p3()">Yes 🥲</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<p>It is unbelievable..🤯<br>Thank you so much..😘</p>
+<button onclick="p4()">Paakalam 😏</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<p>Enmela sema kovam nu theriyum..🥲<br>
+pls kova padatha di 😅😘</p>
+<button onclick="p4()">Paakalam 😏</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+<h2>Do you love me..? 😁😁😁</h2>
+<img src="gif1.jpg"><br>
+<button onclick="loveYes()">Yes ❤️</button>
+<button onclick="runAway()">No 😜</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+<img src="gif2.webp"><br>
+<p>No soldrathukku option eh illa madam 😜🤭</p>
+<button onclick="letters()">For you ❤️</button>
+</div>
+
+<!-- LETTER PAGES -->
+<div class="page" id="letters">
+<img id="letterImg" src="Letter 1_1.jpg"><br>
+<button onclick="prevLetter()">⬅️</button>
+<button onclick="nextLetter()">➡️</button>
+<p id="count">1 / 12</p>
+</div>
+
+<!-- VIDEO PAGE -->
+<div class="page" id="videoPage">
+<video id="vid" controls>
+<source src="video1.mp4" type="video/mp4">
+</video>
+</div>
+
+<script>
+let current=1;
+let letterIndex=1;
+let total=12;
+
+function show(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function p2(){show('p2')}
+function p3(){show('p3')}
+function p4(){show('p4')}
+
+function runAway(){
+    alert("U don't have any options my baby 😘😜");
+}
+
+function loveYes(){
+    document.getElementById('music').play();
+    hearts();
+    show('p5');
+}
+
+function letters(){
+    show('letters');
+}
+
+function nextLetter(){
+    if(letterIndex<total){
+        letterIndex++;
+        updateLetter();
+    }else{
+        document.getElementById('music').pause();
+        show('videoPage');
+    }
+}
+
+function prevLetter(){
+    if(letterIndex>1){
+        letterIndex--;
+        updateLetter();
+    }
+}
+
+function updateLetter(){
+    document.getElementById('letterImg').src=`Letter 1_${letterIndex}.jpg`;
+    document.getElementById('count').innerText=`${letterIndex} / ${total}`;
+}
+
+function hearts(){
+    setInterval(()=>{
+        let h=document.createElement('div');
+        h.innerHTML='❤️';
+        h.className='heart';
+        h.style.left=Math.random()*100+'%';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),4000);
+    },500);
+}
+
+/* Swipe support */
+let startX=0;
+document.addEventListener('touchstart',e=>startX=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+    let endX=e.changedTouches[0].clientX;
+    if(startX-endX>50) nextLetter();
+    if(endX-startX>50) prevLetter();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Private ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: cursive;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🔒 Private</h2>
+  <input type="password" id="pass" placeholder="Password">
+  <br>
+  <button onclick="check()">Open ❤️</button>
+</div>
+
+<script>
+  function check() {
+    if (document.getElementById("pass").value === "Love") {
+      window.location.href = "love.html";
+    } else {
+      alert("Wrong password 😜");
+    }
+  }
+</script>
+
+</body>
+</html>
